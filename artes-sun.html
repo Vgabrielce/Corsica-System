@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corsica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="reticle" aria-hidden="true"></div>
+
+  <main class="site-shell" id="content">
+    <a class="brand" href="#" aria-label="Corsica home">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="10" fill="currentColor" opacity="0.95"></circle>
+        <circle cx="32" cy="32" r="19" stroke="currentColor" stroke-width="1.5" opacity="0.55"></circle>
+        <path d="M32 4v10M32 50v10M4 32h10M50 32h10M12 12l7 7M45 45l7 7M12 52l7-7M45 19l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <span class="brand-name">Corsica</span>
+    </a>
+
+    <section class="hero-copy" aria-label="Intro">
+      <p class="eyebrow">Solar archive</p>
+      <h1>Hover the sun to reveal Corsica.</h1>
+      <p class="lead">A luminous Three.js where Corsica is the Central Sun and all its celestial neighbors are part of the real world Island of Corsica.</p>
+      <p class="hint">Desktop: move your mouse over the planets, click to interact. Mobile: tap the button below.</p>
+      <button class="mobile-button" id="toggleInfo" type="button" aria-controls="infoPanel" aria-expanded="false">Open Corsica details</button>
+    </section>
+  </main>
+
+  <aside class="info-panel" id="infoPanel" aria-live="polite">
+    <div class="panel-top">
+      <div>
+        <p class="eyebrow">Central star</p>
+        <h2 class="panel-title">Corsica</h2>
+      </div>
+      <span class="panel-badge">Hover active</span>
+    </div>
+    <p class="panel-text">Corsica is envisioned as a radiant central sun within a living system—an elegant, ceremonial star whose warmth and presence sustain the whole. Around it, places like Lac de Nino, the Scala di Santa Regina, and the Vizzavona revolve like luminous bodies, each echoing its light while retaining a quiet brilliance of their own, as if each were a sun in orbit around a greater one.</p>
+    <div class="facts" role="list" aria-label="Corsica facts">
+      <div class="fact" role="listitem">
+        <span class="fact-label">Type</span>
+        <span class="fact-value">Shaded star object</span>
+      </div>
+      <div class="fact" role="listitem">
+        <span class="fact-label">Core mood</span>
+        <span class="fact-value">Mythic, luminous, calm</span>
+      </div>
+      <div class="fact" role="listitem">
+        <span class="fact-label">Interaction</span>
+        <span class="fact-value">Hover to unveil the full profile</span>
+      </div>
+      <div class="fact" role="listitem">
+        <span class="fact-label">Motion</span>
+        <span class="fact-value">Slow solar rotation and orbiting sparks</span>
+      </div>
+    </div>
+    <p class="panel-footer">Keep the pointer on the star to hold the panel open.</p>
+  </aside>
+
+  <aside class="info-panel" id="bluePanel" aria-live="polite">
+    <div class="panel-top">
+      <div>
+        <p class="eyebrow">Water World</p>
+        <h2 class="panel-title">Lavu di Ninu</h2>
+      </div>
+      <span class="panel-badge">Hovering</span>
+    </div>
+    <p class="panel-text">A serene water world filled with vast oceans and flowing currents. Once, a shepherd crossing the high plateau of Lac de Nino claimed he saw his cattle wandering in perfect silence at dawn, as if the land itself had hushed them. Locals say it’s because the spirit of the plateau still watches over the grasslands, reminding visitors to respect the fragile beauty of this wild place.</p>
+    <div class="facts" role="list" aria-label="Lavu di Ninu facts">
+      <div class="fact" role="listitem">
+        <span class="fact-label">Type</span>
+        <span class="fact-value">Water planet</span>
+      </div>
+      <div class="fact" role="listitem">
+        <span class="fact-label">Composition</span>
+        <span class="fact-value">Liquid and ice</span>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="info-panel" id="purplePanel" aria-live="polite">
+    <div class="panel-top">
+      <div>
+        <p class="eyebrow">Rocky Planet</p>
+        <h2 class="panel-title">A Scala</h2>
+      </div>
+      <span class="panel-badge">Hovering</span>
+    </div>
+    <p class="panel-text">A majestic rocky world with crystalline formations and rugged terrain. According to local stories, before the modern road was built, villagers and shepherds had to follow a narrow, winding path carved into the rock, where even a small mistake could be dangerous. It’s said that a statue of Saint Regina once watched over the passage, protecting those brave enough to cross this wild and unforgiving gorge.</p>
+    <div class="facts" role="list" aria-label="A Scala facts">
+      <div class="fact" role="listitem">
+        <span class="fact-label">Type</span>
+        <span class="fact-value">Rocky planet</span>
+      </div>
+      <div class="fact" role="listitem">
+        <span class="fact-label">Surface</span>
+        <span class="fact-value">Mineral and crystal</span>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="info-panel" id="greenPanel" aria-live="polite">
+    <div class="panel-top">
+      <div>
+        <p class="eyebrow">Forest World</p>
+        <h2 class="panel-title">Vizzavonna</h2>
+      </div>
+      <span class="panel-badge">Hovering</span>
+    </div>
+    <p class="panel-text">A lush world covered in dense forests and abundant vegetation. In the Forêt de Vizzavona, a shepherd once heard a soft song in the mist and followed it—but it always stayed just out of reach. Remembering old warnings, he turned back and left an offering. The singing stopped at once.
+
+Locals say the forest sometimes calls to you… but it’s better not to answer.</p>
+    <div class="facts" role="list" aria-label="Vizzavonna facts">
+      <div class="fact" role="listitem">
+        <span class="fact-label">Type</span>
+        <span class="fact-value">Forest planet</span>
+      </div>
+      <div class="fact" role="listitem">
+        <span class="fact-label">Biome</span>
+        <span class="fact-value">Ancient woodland</span>
+      </div>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.161.0/build/three.module.js';
+
+    const canvas = document.getElementById('scene');
+    const infoPanel = document.getElementById('infoPanel');
+    const toggleButton = document.getElementById('toggleInfo');
+    
+    const planetPanels = {
+      blue: document.getElementById('bluePanel'),
+      purple: document.getElementById('purplePanel'),
+      green: document.getElementById('greenPanel')
+    };
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 4, 16);
+    camera.lookAt(0, 0, 0);
+
+    const ambient = new THREE.AmbientLight(0xffd28c, 1.35);
+    scene.add(ambient);
+
+    const point = new THREE.PointLight(0xffb347, 22, 24, 2);
+    point.position.set(0, 0, 2.5);
+    scene.add(point);
+
+    const backLight = new THREE.PointLight(0xff5c1a, 8, 30, 2);
+    backLight.position.set(-4, -2, -6);
+    scene.add(backLight);
+
+    const starGroup = new THREE.Group();
+    scene.add(starGroup);
+
+    let activePlanet = null;
+
+    const sunGeometry = new THREE.SphereGeometry(1.55, 192, 192);
+    const sunMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uHover: { value: 0 },
+        uColorA: { value: new THREE.Color('#ffd977') },
+        uColorB: { value: new THREE.Color('#ff8f24') },
+        uColorC: { value: new THREE.Color('#ff4d1f') }
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vWorld;
+        uniform float uTime;
+
+        float wave(vec3 p) {
+          return sin(p.y * 4.0 + uTime * 0.7) * 0.03 + sin(p.x * 5.0 - uTime * 0.5) * 0.025;
+        }
+
+        void main() {
+          vUv = uv;
+          vNormal = normalMatrix * normal;
+          vec3 displaced = position + normal * wave(position);
+          vec4 worldPos = modelMatrix * vec4(displaced, 1.0);
+          vWorld = worldPos.xyz;
+          gl_Position = projectionMatrix * viewMatrix * worldPos;
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vWorld;
+        uniform float uTime;
+        uniform float uHover;
+        uniform vec3 uColorA;
+        uniform vec3 uColorB;
+        uniform vec3 uColorC;
+
+        float hash(vec3 p) {
+          return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453123);
+        }
+
+        float noise(vec3 p) {
+          vec3 i = floor(p);
+          vec3 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+
+          float n000 = hash(i + vec3(0.0, 0.0, 0.0));
+          float n100 = hash(i + vec3(1.0, 0.0, 0.0));
+          float n010 = hash(i + vec3(0.0, 1.0, 0.0));
+          float n110 = hash(i + vec3(1.0, 1.0, 0.0));
+          float n001 = hash(i + vec3(0.0, 0.0, 1.0));
+          float n101 = hash(i + vec3(1.0, 0.0, 1.0));
+          float n011 = hash(i + vec3(0.0, 1.0, 1.0));
+          float n111 = hash(i + vec3(1.0, 1.0, 1.0));
+
+          float n00 = mix(n000, n100, f.x);
+          float n10 = mix(n010, n110, f.x);
+          float n01 = mix(n001, n101, f.x);
+          float n11 = mix(n011, n111, f.x);
+          float n0 = mix(n00, n10, f.y);
+          float n1 = mix(n01, n11, f.y);
+          return mix(n0, n1, f.z);
+        }
+
+        void main() {
+          vec3 n = normalize(vNormal);
+          vec3 viewDir = normalize(cameraPosition - vWorld);
+          float fresnel = pow(1.0 - max(dot(n, viewDir), 0.0), 2.0);
+          float plasma = noise(vec3(vUv * 6.0, uTime * 0.12));
+          plasma += 0.5 * noise(vec3(vUv * 12.0, uTime * 0.18 + 20.0));
+          plasma = smoothstep(0.12, 1.25, plasma);
+          float bands = sin((vUv.y + uTime * 0.035) * 28.0) * 0.08;
+          float pulse = 0.55 + 0.45 * sin(uTime * 0.9);
+          vec3 color = mix(uColorB, uColorA, plasma + bands);
+          color = mix(color, uColorC, smoothstep(0.65, 1.0, 1.0 - plasma));
+          color += fresnel * vec3(1.0, 0.76, 0.36) * (0.75 + uHover * 0.55);
+          color *= 0.95 + pulse * 0.12 + uHover * 0.16;
+          gl_FragColor = vec4(color, 1.0);
+        }
+      `
+    });
+    const sun = new THREE.Mesh(sunGeometry, sunMaterial);
+    starGroup.add(sun);
+
+    // Create planetary materials with different colors
+    const createPlanetMaterial = (colorA, colorB, colorC) => {
+      return new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uHover: { value: 0 },
+          uColorA: { value: new THREE.Color(colorA) },
+          uColorB: { value: new THREE.Color(colorB) },
+          uColorC: { value: new THREE.Color(colorC) }
+        },
+        vertexShader: sunMaterial.vertexShader,
+        fragmentShader: sunMaterial.fragmentShader
+      });
+    };
+
+    // Create 3 orbiting planets with different sizes and orbit parameters
+    const planetConfigs = [
+      { size: 0.6, orbitRadius: 5.5, colorA: '#4da6ff', colorB: '#2d7acc', colorC: '#1a4d99', tiltX: 0, tiltZ: 0, type: 'water' },      // Blue - Water
+      { size: 0.45, orbitRadius: 7.8, colorA: '#b366ff', colorB: '#8c39ff', colorC: '#6600cc', tiltX: 0.4, tiltZ: 0.3, type: 'rock' },  // Purple - Rock
+      { size: 0.55, orbitRadius: 9.5, colorA: '#66ff66', colorB: '#33cc33', colorC: '#009900', tiltX: 0.2, tiltZ: -0.4, type: 'forest' }   // Green - Forest
+    ];
+    
+    const planets = [];
+    const planetOrbitContainers = [];
+    
+    planetConfigs.forEach((config, index) => {
+      const planetGeometry = new THREE.SphereGeometry(config.size, 128, 128);
+      const material = createPlanetMaterial(config.colorA, config.colorB, config.colorC);
+      const orbitContainer = new THREE.Group();
+      
+      // Apply orbital tilt only for first 2 planets
+      if (index < 2) {
+        orbitContainer.rotation.x = config.tiltX;
+        orbitContainer.rotation.z = config.tiltZ;
+      }
+      
+      const planet = new THREE.Mesh(planetGeometry, material);
+      planet.position.x = config.orbitRadius;
+      orbitContainer.add(planet);
+      
+      // Add planet-specific decorative elements
+      if (config.type === 'forest') {
+        // Add trees around green planet
+        const treeCount = 12;
+        for (let i = 0; i < treeCount; i++) {
+          const angle = (i / treeCount) * Math.PI * 2;
+          const elevation = (Math.random() - 0.5) * Math.PI;
+          const treeDistance = config.size + 0.35;
+          
+          // Tree trunk
+          const trunkGeometry = new THREE.CylinderGeometry(0.05, 0.08, 0.3, 8);
+          const trunkMaterial = new THREE.MeshStandardMaterial({ color: 0x654321 });
+          const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
+          
+          const x = Math.cos(angle) * Math.cos(elevation) * treeDistance;
+          const y = Math.sin(elevation) * treeDistance;
+          const z = Math.sin(angle) * Math.cos(elevation) * treeDistance;
+          trunk.position.set(x, y, z);
+          trunk.lookAt(planet.position);
+          orbitContainer.add(trunk);
+          
+          // Tree foliage
+          const foliageGeometry = new THREE.ConeGeometry(0.15, 0.35, 8);
+          const foliageMaterial = new THREE.MeshStandardMaterial({ color: 0x2d8659 });
+          const foliage = new THREE.Mesh(foliageGeometry, foliageMaterial);
+          foliage.position.set(x, y + 0.2, z);
+          foliage.lookAt(planet.position);
+          orbitContainer.add(foliage);
+        }
+      } else if (config.type === 'water') {
+        // Add wave-like displacement to water planet
+        planet.userData.isWater = true;
+      } else if (config.type === 'rock') {
+        // Add rocky bumps to purple planet
+        const bumpCount = 8;
+        for (let i = 0; i < bumpCount; i++) {
+          const angle = (i / bumpCount) * Math.PI * 2;
+          const elevation = (Math.random() - 0.5) * Math.PI;
+          const bumpDistance = config.size + 0.15;
+          
+          const bumpGeometry = new THREE.IcosahedronGeometry(0.08, 2);
+          const bumpMaterial = new THREE.MeshStandardMaterial({ color: 0x7d4f9d, roughness: 0.8 });
+          const bump = new THREE.Mesh(bumpGeometry, bumpMaterial);
+          
+          const x = Math.cos(angle) * Math.cos(elevation) * bumpDistance;
+          const y = Math.sin(elevation) * bumpDistance;
+          const z = Math.sin(angle) * Math.cos(elevation) * bumpDistance;
+          bump.position.set(x, y, z);
+          orbitContainer.add(bump);
+        }
+      }
+      
+      // Create orbital path visualization for first 2 planets
+      if (index < 2) {
+        const orbitPoints = [];
+        for (let i = 0; i <= 64; i++) {
+          const angle = (i / 64) * Math.PI * 2;
+          orbitPoints.push(new THREE.Vector3(
+            Math.cos(angle) * config.orbitRadius,
+            0,
+            Math.sin(angle) * config.orbitRadius
+          ));
+        }
+        const orbitGeometry = new THREE.BufferGeometry().setFromPoints(orbitPoints);
+        const orbitMaterial = new THREE.LineBasicMaterial({ color: 0xffffff, linewidth: 1, transparent: true, opacity: 0.5 });
+        const orbitLine = new THREE.Line(orbitGeometry, orbitMaterial);
+        orbitContainer.add(orbitLine);
+      } else if (index === 2) {
+        // Create trail for green planet
+        const trailGeometry = new THREE.BufferGeometry();
+        const trailMaterial = new THREE.LineBasicMaterial({ color: 0x66ff66, transparent: true, opacity: 0.6, linewidth: 2 });
+        const trail = new THREE.Line(trailGeometry, trailMaterial);
+        starGroup.add(trail);
+        planet.trail = trail;
+        planet.trailPoints = [];
+        planet.maxTrailLength = 80;
+      }
+      
+      starGroup.add(orbitContainer);
+      planets.push(planet);
+      planetOrbitContainers.push(orbitContainer);
+    });
+
+    const glowGeometry = new THREE.SphereGeometry(1.25, 96, 96);
+    const glowMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uHover: { value: 0 }
+      },
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vWorld;
+        void main() {
+          vNormal = normalMatrix * normal;
+          vec4 worldPos = modelMatrix * vec4(position, 1.0);
+          vWorld = worldPos.xyz;
+          gl_Position = projectionMatrix * viewMatrix * worldPos;
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vNormal;
+        varying vec3 vWorld;
+        uniform float uTime;
+        uniform float uHover;
+        void main() {
+          vec3 viewDir = normalize(cameraPosition - vWorld);
+          float edge = pow(1.0 - max(dot(normalize(vNormal), viewDir), 0.0), 3.4);
+          float pulse = 0.7 + 0.3 * sin(uTime * 1.25);
+          vec3 color = mix(vec3(1.0, 0.48, 0.10), vec3(1.0, 0.87, 0.45), edge);
+          float alpha = edge * (0.34 + uHover * 0.16) * pulse;
+          gl_FragColor = vec4(color, alpha);
+        }
+      `,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.BackSide
+    });
+    const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+    starGroup.add(glow);
+
+    const coronaCount = 900;
+    const coronaPositions = new Float32Array(coronaCount * 3);
+    const coronaScales = new Float32Array(coronaCount);
+    for (let i = 0; i < coronaCount; i++) {
+      const i3 = i * 3;
+      const radius = 2.2 + Math.random() * 1.35;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos((Math.random() * 2) - 1);
+      coronaPositions[i3] = radius * Math.sin(phi) * Math.cos(theta);
+      coronaPositions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+      coronaPositions[i3 + 2] = radius * Math.cos(phi);
+      coronaScales[i] = Math.random();
+    }
+    const coronaGeometry = new THREE.BufferGeometry();
+    coronaGeometry.setAttribute('position', new THREE.BufferAttribute(coronaPositions, 3));
+    coronaGeometry.setAttribute('aScale', new THREE.BufferAttribute(coronaScales, 1));
+    const coronaMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uHover: { value: 0 }
+      },
+      vertexShader: `
+        attribute float aScale;
+        uniform float uTime;
+        uniform float uHover;
+        varying float vAlpha;
+        void main() {
+          vec3 pos = position;
+          pos += normalize(position) * sin(uTime * 0.8 + aScale * 0.0) * 0.0;
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_Position = projectionMatrix * mvPosition;
+          gl_PointSize = (0.05 + aScale * 10.0 + uHover * 0.1) * (80.0 / -mvPosition.z);
+          vAlpha = 0.40 + aScale * 0.30 + uHover * 0.01;
+        }
+      `,
+      fragmentShader: `
+        varying float vAlpha;
+        void main() {
+          vec2 uv = gl_PointCoord - 0.5;
+          float d = length(uv);
+          float alpha = smoothstep(0.5, 0.0, d) * vAlpha;
+          vec3 color = mix(vec3(1.0, 0.58, 0.14), vec3(1.0, 0.86, 0.55), 1.0 - d * 1.6);
+          gl_FragColor = vec4(color, alpha);
+        }
+      `,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const corona = new THREE.Points(coronaGeometry, coronaMaterial);
+    starGroup.add(corona);
+
+    const starsCount = 1600;
+    const starPositions = new Float32Array(starsCount * 3);
+    const starColors = new Float32Array(starsCount * 3);
+    for (let i = 0; i < starsCount; i++) {
+      const i3 = i * 3;
+      const radius = 14 + Math.random() * 26;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos((Math.random() * 2) - 1);
+      starPositions[i3] = radius * Math.sin(phi) * Math.cos(theta);
+      starPositions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+      starPositions[i3 + 2] = radius * Math.cos(phi);
+      const tone = 0.65 + Math.random() * 0.35;
+      starColors[i3] = tone;
+      starColors[i3 + 1] = tone * 0.82;
+      starColors[i3 + 2] = tone * 0.68;
+    }
+    const starsGeometry = new THREE.BufferGeometry();
+    starsGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+    starsGeometry.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+    const stars = new THREE.Points(
+      starsGeometry,
+      new THREE.PointsMaterial({ size: 0.07, transparent: true, opacity: 0.85, vertexColors: true, blending: THREE.AdditiveBlending })
+    );
+    scene.add(stars);
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2(2, 2);
+    let hoverProgress = 0;
+    let isInfoPinned = false;
+    
+    // Camera controls
+    let cameraDistance = 26;
+    let cameraAngleY = 0;
+    let cameraAngleX = 0.25;
+    const cameraMinDistance = 8;
+    const cameraMaxDistance = 35;
+
+    function setPanelVisible(visible) {
+      const shouldShow = visible || isInfoPinned;
+      infoPanel.classList.toggle('is-visible', shouldShow);
+      if (toggleButton) {
+        toggleButton.setAttribute('aria-expanded', shouldShow ? 'true' : 'false');
+        toggleButton.textContent = shouldShow ? 'Hide Corsica details' : 'Open Corsica details';
+      }
+    }
+
+    window.addEventListener('pointermove', (event) => {
+      pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+      
+      // Camera rotation based on mouse movement
+      if (event.buttons === 1) { // Left mouse button
+        cameraAngleY += (event.movementX / window.innerWidth) * Math.PI;
+        cameraAngleX += (event.movementY / window.innerHeight) * Math.PI * 0.5;
+        cameraAngleX = Math.max(-Math.PI / 2 + 0.1, Math.min(Math.PI / 2 - 0.1, cameraAngleX));
+      }
+    });
+
+    window.addEventListener('click', () => {
+      raycaster.setFromCamera(pointer, camera);
+
+      let clicked = null;
+
+      planets.forEach((planet, index) => {
+        const intersects = raycaster.intersectObject(planet, false);
+        if (intersects.length > 0) {
+          clicked = index;
+        }
+      });
+
+      if (clicked !== null) {
+        // click same planet = close
+        activePlanet = (activePlanet === clicked) ? null : clicked;
+      } else {
+        // click empty space = close everything
+        activePlanet = null;
+      }
+    });
+
+    window.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      cameraDistance += (event.deltaY > 0 ? 1 : -1);
+      cameraDistance = Math.max(cameraMinDistance, Math.min(cameraMaxDistance, cameraDistance));
+    }, { passive: false });
+
+    window.addEventListener('pointerleave', () => {
+      pointer.x = 2;
+      pointer.y = 2;
+      if (!isInfoPinned) setPanelVisible(false);
+    });
+
+    toggleButton?.addEventListener('click', () => {
+      isInfoPinned = !isInfoPinned;
+      setPanelVisible(isInfoPinned);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    });
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      const elapsed = clock.getElapsedTime();
+      sunMaterial.uniforms.uTime.value = elapsed;
+      glowMaterial.uniforms.uTime.value = elapsed;
+      coronaMaterial.uniforms.uTime.value = elapsed;
+
+      raycaster.setFromCamera(pointer, camera);
+      const intersects = raycaster.intersectObject(sun, false);
+      const hovering = intersects.length > 0;
+      hoverProgress += ((hovering || isInfoPinned) ? 1 : 0 - hoverProgress) * 0.08;
+      hoverProgress = THREE.MathUtils.clamp(hoverProgress, 0, 1);
+
+      sunMaterial.uniforms.uHover.value = hoverProgress;
+      
+      // Check for planet hovers
+      const planetNames = ['blue', 'purple', 'green'];
+      planetNames.forEach((name, index) => {
+        if (planets[index]) {
+          const planetIntersects = raycaster.intersectObject(planets[index], false);
+          const planetHovering = planetIntersects.length > 0;
+          const isActive = activePlanet === index;
+
+          if (planetHovering || isActive) {
+            planetPanels[name].classList.add('is-visible');
+          } else {
+            planetPanels[name].classList.remove('is-visible');
+          }
+        }
+      });
+      planets.forEach((planet, index) => {
+        planet.material.uniforms.uTime.value = elapsed;
+        planet.material.uniforms.uHover.value = hoverProgress;
+        planet.rotation.y += 0.0022;
+        planet.rotation.z = Math.sin(elapsed * 0.18) * 0.04;
+      });
+      planetOrbitContainers.forEach((container, index) => {
+        if (index !== 2) {
+          // Regular orbital rotation for blue and purple planets
+          container.rotation.y = elapsed * (0.3 + index * 0.1);
+        }
+      });
+
+      // Handle green planet with random gravitational movement
+      if (planets.length > 2) {
+        const greenPlanet = planets[2];
+        const greenContainer = planetOrbitContainers[2];
+        
+        // Random chaotic movement using sine/cos with multiple frequencies
+        const noise1 = Math.sin(elapsed * 0.4 + 123.456) * 0.5 + 0.5;
+        const noise2 = Math.cos(elapsed * 0.3 + 789.123) * 0.5 + 0.5;
+        const noise3 = Math.sin(elapsed * 0.25 + 456.789) * 0.5 + 0.5;
+        
+        const angle = elapsed * 0.35 + noise1 * Math.PI * 2;
+        const radius = 8.5 + noise2 * 2.5;
+        const height = Math.sin(elapsed * 0.28) * 3 + noise3 * 1.5;
+        
+        greenPlanet.position.x = Math.cos(angle) * radius;
+        greenPlanet.position.y = height;
+        greenPlanet.position.z = Math.sin(angle) * radius;
+        
+        // Add to trail
+        if (greenPlanet.trail && greenPlanet.trailPoints) {
+          greenPlanet.trailPoints.push(greenPlanet.position.clone());
+          
+          // Keep trail length limited
+          if (greenPlanet.trailPoints.length > greenPlanet.maxTrailLength) {
+            greenPlanet.trailPoints.shift();
+          }
+          
+          // Update trail geometry
+          greenPlanet.trail.geometry.dispose();
+          greenPlanet.trail.geometry = new THREE.BufferGeometry().setFromPoints(greenPlanet.trailPoints);
+        }
+      }
+      glowMaterial.uniforms.uHover.value = hoverProgress;
+      coronaMaterial.uniforms.uHover.value = hoverProgress;
+      setPanelVisible(hovering);
+
+      starGroup.rotation.y = elapsed * 0.16;
+      starGroup.rotation.x = Math.sin(elapsed * 0.22) * 0.08;
+      sun.rotation.y += 0.0022;
+      sun.rotation.z = Math.sin(elapsed * 0.18) * 0.04;
+      glow.rotation.y -= 0.0012;
+      corona.rotation.y = -elapsed * 0.22;
+      corona.rotation.z = elapsed * 0.14;
+      stars.rotation.y = elapsed * 0.01;
+
+      const parallaxX = pointer.x * 0.3;
+      const parallaxY = pointer.y * 0.18;
+      starGroup.position.x = THREE.MathUtils.lerp(starGroup.position.x, parallaxX, 0.045);
+      starGroup.position.y = THREE.MathUtils.lerp(starGroup.position.y, parallaxY, 0.045);
+
+      // Update camera position based on controls
+      const cameraX = Math.cos(cameraAngleY) * Math.cos(cameraAngleX) * cameraDistance;
+      const cameraY = Math.sin(cameraAngleX) * cameraDistance + 4;
+      const cameraZ = Math.sin(cameraAngleY) * Math.cos(cameraAngleX) * cameraDistance;
+      
+      camera.position.set(cameraX, cameraY, cameraZ);
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
